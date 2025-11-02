@@ -1,0 +1,88 @@
+@startuml
+!RELATIVE_INCLUDE="relative"
+!include ../../puml_tmpl/C4_Component.puml
+
+class User {
+  +Long id
+  +String login
+  +String passwordHash
+  +String firstName
+  +String lastName
+}
+
+class Location {
+  +Long id
+  +String name
+  +User owner
+}
+
+class DeviceType {
+  +Integer id;
+  +String name;
+}
+
+class Manufacturer {
+  +Integer id;
+  +String name;
+  +String apiUrl;
+}
+
+class Device {
+  +Long id
+  +Manufacturer manufacturer
+  +String name
+  +Location location
+  +DeviceType type
+  +String serialNumber
+}
+
+class DeviceState {
+  +Long id
+  +Device device
+  +Boolean status
+  +String unit
+  +Double value
+  +Timestamp updateDate
+}
+
+class ScenarioAction {
+  +Long id
+  +Long Scenario
+  +Long deviceId
+  +Boolean newStatus
+  +Double newValue
+}
+
+class Scenario {
+  +Long id
+  +Device triggerDevice
+  +Boolean triggerDeviceStatus
+  +Double triggerDeviceValue
+  +List<ScenarioAction> actions
+}
+
+class DeviceStateController {
+  +void updateState(Long deviceId, DeviceState deviceState)
+  +DeviceState getState(Long deviceId)
+}
+
+class DeviceService {
+  +List<Device> getDevicesFromStore()
+  +void updateState(DeviceState deviceState)
+  +DeviceState getState(Long deviceId)
+  +DeviceState getStateFromServer(Device device)
+}
+
+class DeviceStateRepo {
+  +DeviceState getState(Long deviceId)
+  +void saveState(Long deviceId, DeviceState deviceState)
+}
+
+Location "0..*" -- "1" User : has
+Device "0..*" -- "1" Location : has
+Device "0..*" -- "1" DeviceType : has
+Device "0..*" -- "1" DeviceState : has
+Scenario "1" -- "0..*" ScenarioAction : has
+Scenario "0..*" -- "1" Device : has
+
+@enduml

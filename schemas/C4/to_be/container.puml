@@ -1,0 +1,34 @@
+@startuml
+!RELATIVE_INCLUDE="relative"
+!include ../puml_tmpl/C4_Container.puml
+
+Person(User, "Пользователь", "Пользователь системы Теплый дом")
+System(WarmhouseSystem, "Система Теплый дом", "Микросервисная архитектура")
+Container_Boundary(WarmhouseSystem, "Система Теплый дом") {
+  Container(WebApp, "Веб-приложение", "Nginx, TypeScript, React", "Управление устройствами и сценариями, просмотр состояния устройств")
+  Container(AuthService, "Сервис авторизации", "Java, Spring")
+  Container(DataService, "Сервис данных", "Java, Spring")
+  Container(ScenarioService, "Сервис сценариев", "Java, Spring")
+  Container(DeviceManagementService, "Сервис управления устройствами", "Java, Spring")
+  ContainerDb(AuthServiceDB, "БД сервиса авторизации", "PostgreSQL")
+  ContainerDb(DataServiceDB, "БД сервиса данных", "PostgreSQL")
+  ContainerDb(ScenarioServiceDB, "БД сервиса сценариев", "PostgreSQL")
+  ContainerDb(DeviceManagementServiceDB, "БД сервиса управления устройствами", "PostgreSQL")
+}
+System_Ext(Sensors, "Умные устройства", "Умные устройства установленные в домах пользователей")
+
+Rel(User, WebApp, "Подключение/настройка/просмотр состояния устройств")
+Rel(WebApp, DataService, "Сохранение/получение статичных данных устройств")
+Rel(WebApp, AuthService, "Регистрация/Аутентификация")
+Rel(WebApp, ScenarioService, "Создание/обновление сценариев")
+Rel(WebApp, DeviceManagementService, "Получение/изменение состояния устройств")
+Rel(DeviceManagementService, DataService, "Запрос данных о подключенных устройствах")
+Rel(DeviceManagementService, ScenarioService, "Передача данных об изменении состояния устройства")
+Rel(AuthService, AuthServiceDB, "Чтение/запись данных пользователей")
+Rel(DataService, DataServiceDB, "Чтение/запись статичных данных устройств")
+Rel(ScenarioService, ScenarioServiceDB, "Чтение/запись сценариев и логов срабатывания сценариев")
+Rel(ScenarioService, DeviceManagementService, "Получение/изменение состояния устройств")
+Rel(DeviceManagementService, DeviceManagementServiceDB, "Чтение/запись исторических данных состояния устройств")
+Rel(DeviceManagementService, Sensors, "Получение/изменение состояния устройства")
+
+@enduml

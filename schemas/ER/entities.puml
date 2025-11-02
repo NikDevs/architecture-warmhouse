@@ -1,0 +1,70 @@
+@startchen
+
+entity User {
+  id: LONG
+  login: STRING
+  passwordHash: STRING
+  firstName: STRING
+  lastName: STRING
+}
+
+entity Location {
+  id: LONG
+  name: STRING
+  ownerId: LONG
+}
+
+entity DeviceType {
+  id: INTEGER
+  name: STRING
+}
+
+entity Manufacturer {
+  id: INTEGER
+  name: STRING
+  apiUrl: STRING
+}
+
+entity Device {
+  id: LONG
+  manufacturerId: LONG
+  name: STRING
+  locationId: LONG
+  typeId: INTEGER
+  serialNumber: STRING
+}
+
+entity DeviceState {
+  id: LONG
+  deviceId: LONG
+  status: BOOLEAN
+  unit: STRING
+  value: DOUBLE
+  updateDate: TIMESTAMP
+}
+
+entity Scenario {
+  id: LONG
+  triggerDeviceId: LONG
+  triggerDeviceStatus: BOOLEAN
+  triggerDeviceValue: DOUBLE
+}
+
+entity ScenarioAction {
+  id: LONG
+  scenarioId: LONG
+  deviceId: LONG
+  newStatus: BOOLEAN
+  newValue: DOUBLE
+}
+
+User -(1,N)- Location
+Device =(N,1)= Location
+Device =(N,1)= DeviceType
+Device =(N,1)= Manufacturer
+DeviceState =(N,1)= Device
+Scenario =(N,1)= Device
+ScenarioAction =(N,1)= Scenario
+ScenarioAction =(N,1)= Device
+
+@endchen
