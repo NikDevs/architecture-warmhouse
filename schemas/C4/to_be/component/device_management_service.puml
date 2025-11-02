@@ -1,0 +1,29 @@
+@startuml
+!RELATIVE_INCLUDE="relative"
+!include ../../puml_tmpl/C4_Component.puml
+
+Container_Boundary(WarmhouseSystem, "Система Теплый дом") {
+  Container(WebApp, "Веб-приложение", "Nginx, TypeScript, React", "Управление устройствами и сценариями, просмотр состояния устройств")
+  Container(ScenarioService, "Сервис сценариев", "Java, Spring")
+  Container(DataService, "Сервис данных", "Java, Spring")
+  Container(DeviceManagementService, "Сервис управления устройствами", "Java, Spring")
+  ContainerDb(DeviceManagementServiceDB, "БД сервиса управления устройствами", "PostgreSQL")
+}
+System_Ext(Sensors, "Умные устройства", "Умные устройства установленные в домах пользователей")
+
+Container_Boundary(DeviceManagementService, "Сервис управления устройствами") {
+  Component(DeviceStateController, "DeviceStateController", "Принимает запросы на получение/изменение состояния устройств")
+  Component(ServiceLayer, "Сервисный слой", "Бизнес-логика")
+  Component(RepoLayer, "Репозитории", "Обновление данных")
+}
+
+Rel(WebApp, DeviceStateController, "Вызовы API")
+Rel(ScenarioService, DeviceStateController, "Вызовы API")
+Rel(DeviceStateController, ServiceLayer, "Вызовы бизнес-логики")
+Rel(ServiceLayer, RepoLayer, "Чтение и запись данных")
+Rel(RepoLayer, DeviceManagementServiceDB, "Чтение и запись данных")
+Rel(ServiceLayer, DataService, "Запрос данных о подключенных устройствах")
+Rel(ServiceLayer, Sensors, "Получение/изменение состояния устройства")
+Rel(ServiceLayer, ScenarioService, "Передача данных об изменении состояния устройства")
+
+@enduml

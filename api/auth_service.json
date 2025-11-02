@@ -1,0 +1,129 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Swagger Warmhouse Auth Service"
+  },
+  "tags": [
+    {
+      "name": "AuthController",
+      "description": "Регистрация и авторизация пользователей"
+    }
+  ],
+  "schemes": [
+    "https",
+    "http"
+  ],
+  "paths": {
+    "/auth": {
+      "post": {
+        "tags": [
+          "AuthController"
+        ],
+        "summary": "Авторизация",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Auth"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "string"
+            },
+            "headers": {
+              "token": {
+                "type": "string"
+              }
+            }
+          },
+          "403": {
+            "description": "Invalid login or password"
+          }
+        }
+      }
+    },
+    "/registration": {
+      "post": {
+        "tags": [
+          "AuthController"
+        ],
+        "summary": "Регистрация",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Registration"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Auth": {
+      "type": "object",
+      "properties": {
+        "login": {
+          "type": "string",
+          "required": true,
+          "example": "mylogin"
+        },
+        "password": {
+          "type": "string",
+          "required": true,
+          "example": "Qwerty#12345"
+        }
+      }
+    },
+    "Registration": {
+      "type": "object",
+      "properties": {
+        "login": {
+          "type": "string",
+          "required": true,
+          "example": "mylogin"
+        },
+        "password": {
+          "type": "string",
+          "required": true,
+          "example": "Qwerty#12345"
+        },
+        "firstName": {
+          "type": "string",
+          "required": true,
+          "example": "Ivan"
+        },
+        "lastName": {
+          "type": "string",
+          "example": "Petrov"
+        }
+      }
+    }
+  }
+}

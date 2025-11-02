@@ -1,0 +1,129 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Swagger Warmhouse Device Management Service"
+  },
+  "tags": [
+    {
+      "name": "DeviceStateController",
+      "description": "Состояние устройств"
+    }
+  ],
+  "schemes": [
+    "https",
+    "http"
+  ],
+  "paths": {
+    "/device/state/get/{id}": {
+      "get": {
+        "tags": [
+          "DeviceStateController"
+        ],
+        "summary": "Получение состояния устройства по id",
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID устройства",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DeviceState"
+            }
+          },
+          "404": {
+            "description": "Device not found"
+          }
+        }
+      }
+    },
+    "/device/state/set/{id}": {
+      "post": {
+        "tags": [
+          "DeviceStateController"
+        ],
+        "summary": "Изменение состояния устройства по id",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID устройства",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "in": "body",
+            "name": "newState",
+            "description": "Новое сотояние устройства",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DeviceSetState"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Device not found"
+          },
+          "500": {
+            "description": "Device manufacturer api not available"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "DeviceState": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "status": {
+          "type": "boolean"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "updateDate": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "DeviceSetState": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "boolean",
+          "example": true
+        },
+        "value": {
+          "type": "number",
+          "example": 28.5
+        }
+      }
+    }
+  }
+}

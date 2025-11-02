@@ -1,0 +1,26 @@
+@startuml
+!RELATIVE_INCLUDE="relative"
+!include ../../puml_tmpl/C4_Component.puml
+
+Container_Boundary(WarmhouseSystem, "Система Теплый дом") {
+  Container(WebApp, "Веб-приложение", "Nginx, TypeScript, React", "Управление устройствами и сценариями, просмотр состояния устройств")
+  Container(DataService, "Сервис данных", "Java, Spring")
+  ContainerDb(DataServiceDB, "БД сервиса данных", "PostgreSQL")
+}
+
+Container_Boundary(DataService, "Сервис данных") {
+  Component(DeviceController, "DeviceController", "Принимает запросы на добавление/изменение устройств")
+  Component(LocationController, "LocationController", "Принимает запросы на добавление/изменение местоположений (дом/комната/помещение...)")
+  Component(ServiceLayer, "Сервисный слой", "Бизнес-логика")
+  Component(RepoLayer, "Репозитории", "Обновление данных")
+}
+
+Rel(WebApp, DeviceController, "Вызовы API")
+Rel(WebApp, LocationController, "Вызовы API")
+Rel(DeviceController, ServiceLayer, "Вызовы бизнес-логики")
+Rel(LocationController, ServiceLayer, "Вызовы бизнес-логики")
+Rel(ServiceLayer, RepoLayer, "Чтение и запись данных")
+Rel(RepoLayer, DataServiceDB, "Чтение и запись данных")
+
+
+@enduml

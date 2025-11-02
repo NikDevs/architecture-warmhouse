@@ -1,0 +1,14 @@
+@startuml
+!RELATIVE_INCLUDE="relative"
+!include ../puml_tmpl/C4_Context.puml
+
+Person(User, "Пользователь", "Пользователь системы Теплый дом")
+Person(Tech, "Технический специалист", "Инженер устанавливающий датчики")
+System(WarmhouseSystem, "Система Теплый дом", "Монолитная архитектура")
+System_Ext(Sensors, "Датчики температуры", "Датчики установленные в домах пользователей")
+
+Rel(User, WarmhouseSystem, "Просмотр состояния датчиков")
+Rel(Tech, WarmhouseSystem, "Добавление/удаление датчиков")
+Rel(WarmhouseSystem, Sensors, "Управление датчиками")
+Rel(Sensors, WarmhouseSystem, "Регистрация датчиков")
+@enduml
